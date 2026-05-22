@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>이인혁 ♥ 이명림 결혼합니다</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Italiana&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #f6f1ea;
+    --paper: #fbf8f3;
+    --ink: #2a2622;
+    --ink-soft: #5a544d;
+    --accent: #8a1a1a;
+    --accent-soft: #b48a8a;
+    --line: #d9cfc1;
+    --gold: #a88a5c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{background:#e8e0d2;color:var(--ink);font-family:'Nanum Myeongjo',serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+
+  .wrap{
+    max-width:430px;
+    margin:0 auto;
+    background:var(--paper);
+    min-height:100vh;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 0 60px rgba(0,0,0,.08);
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    padding:90px 30px 70px;
+    text-align:center;
+    background:
+      radial-gradient(ellipse at top, #fffdf8 0%, var(--paper) 60%);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:18px;
+    border:1px solid var(--line);
+    pointer-events:none;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    inset:24px;
+    border:1px solid var(--line);
+    opacity:.4;
+    pointer-events:none;
+  }
+  .hero .ornament{
+    font-family:'Italiana',serif;
+    font-size:11px;
+    letter-spacing:.5em;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:30px;
+  }
+  .hero .date-eng{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:15px;
+    color:var(--ink-soft);
+    letter-spacing:.15em;
+    margin-bottom:24px;
+  }
+  .names{
+    font-family:'Nanum Myeongjo',serif;
+    font-size:34px;
+    font-weight:800;
+    letter-spacing:.05em;
+    line-height:1.4;
+    color:var(--ink);
+    margin:24px 0;
+  }
+  .names .amp{
+    display:block;
+    font-family:'Italiana',serif;
+    font-size:22px;
+    font-weight:400;
+    color:var(--accent);
+    margin:8px 0;
+  }
+  .hero-divider{
+    width:40px;
+    height:1px;
+    background:var(--ink);
+    margin:30px auto;
+    position:relative;
+  }
+  .hero-divider::before,.hero-divider::after{
+    content:"";
+    position:absolute;
+    top:50%;
+    width:4px;height:4px;
+    background:var(--accent);
+    border-radius:50%;
+    transform:translateY(-50%);
+  }
+  .hero-divider::before{left:-12px}
+  .hero-divider::after{right:-12px}
+  .hero-date{
+    font-family:'Nanum Myeongjo',serif;
+    font-size:16px;
+    color:var(--ink);
+    letter-spacing:.1em;
+  }
+  .hero-date strong{font-weight:700}
+  .hero-venue{
+    font-size:13px;
+    color:var(--ink-soft);
+    margin-top:8px;
+    letter-spacing:.05em;
+  }
+
+  /* ===== GREETING ===== */
+  .greeting{
+    padding:70px 36px 60px;
+    text-align:center;
+    background:var(--paper);
+    position:relative;
+  }
+  .section-label{
+    font-family:'Italiana',serif;
+    font-size:11px;
+    letter-spacing:.5em;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  .section-title{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:26px;
+    color:var(--accent);
+    margin-bottom:36px;
+    font-weight:400;
+  }
+  .greeting p{
+    font-size:14.5px;
+    color:var(--ink-soft);
+    line-height:2.1;
+    letter-spacing:.02em;
+  }
+  .greeting p + p{margin-top:22px}
+
+  /* ===== PARENTS / NAMES ===== */
+  .family{
+    padding:50px 30px 60px;
+    background:linear-gradient(180deg, var(--paper) 0%, #f3ece1 100%);
+    text-align:center;
+  }
+  .family-row{
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    gap:14px;
+    padding:14px 0;
+    font-size:14px;
+  }
+  .family-row + .family-row{
+    border-top:1px solid var(--line);
+  }
+  .family-row .label{
+    text-align:right;
+    color:var(--ink-soft);
+    font-size:12.5px;
+    letter-spacing:.1em;
+  }
+  .family-row .label .role{
+    display:block;
+    color:var(--accent);
+    font-family:'Italiana',serif;
+    font-size:10px;
+    letter-spacing:.3em;
+    margin-bottom:4px;
+  }
+  .family-row .name{
+    text-align:left;
+    font-weight:700;
+    letter-spacing:.05em;
+    font-size:15.5px;
+  }
+  .family-row .dot{
+    width:5px;height:5px;
+    background:var(--accent);
+    border-radius:50%;
+  }
+
+  /* ===== CALENDAR ===== */
+  .when{
+    padding:70px 30px 50px;
+    background:var(--paper);
+    text-align:center;
+  }
+  .calendar{
+    margin:36px auto 24px;
+    max-width:320px;
+    border:1px solid var(--line);
+    padding:24px 16px;
+    background:#fffdf8;
+  }
+  .cal-month{
+    font-family:'Italiana',serif;
+    font-size:14px;
+    letter-spacing:.4em;
+    color:var(--accent);
+    margin-bottom:18px;
+  }
+  .cal-grid{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:2px;
+    font-family:'Cormorant Garamond',serif;
+    font-size:14px;
+  }
+  .cal-grid .h{
+    color:var(--ink-soft);
+    font-size:11px;
+    padding:6px 0;
+    letter-spacing:.1em;
+    border-bottom:1px solid var(--line);
+    margin-bottom:4px;
+  }
+  .cal-grid .h:first-child{color:var(--accent)}
+  .cal-grid .d{
+    padding:7px 0;
+    color:var(--ink);
+  }
+  .cal-grid .d.sun{color:var(--accent)}
+  .cal-grid .d.empty{color:transparent}
+  .cal-grid .d.today{
+    position:relative;
+    color:#fff;
+    font-weight:700;
+  }
+  .cal-grid .d.today::before{
+    content:"";
+    position:absolute;
+    inset:2px;
+    background:var(--accent);
+    border-radius:50%;
+    z-index:-1;
+  }
+  .cal-grid .d.today{
+    z-index:1;
+    isolation:isolate;
+  }
+  .when-time{
+    margin-top:18px;
+    font-size:14px;
+    color:var(--ink);
+    letter-spacing:.1em;
+  }
+  .when-time strong{
+    display:block;
+    font-size:18px;
+    margin-top:4px;
+    color:var(--accent);
+    font-weight:700;
+  }
+  .countdown{
+    margin-top:24px;
+    padding:18px;
+    background:#f3ece1;
+    font-size:13px;
+    color:var(--ink-soft);
+    letter-spacing:.05em;
+  }
+  .countdown .big{
+    color:var(--accent);
+    font-family:'Cormorant Garamond',serif;
+    font-size:22px;
+    font-weight:600;
+    font-style:italic;
+    margin:0 4px;
+  }
+
+  /* ===== LOCATION ===== */
+  .location{
+    padding:60px 30px 70px;
+    background:linear-gradient(180deg, var(--paper) 0%, #f3ece1 100%);
+    text-align:center;
+  }
+  .venue-name{
+    font-size:22px;
+    font-weight:700;
+    margin:30px 0 10px;
+    letter-spacing:.05em;
+  }
+  .venue-addr{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    line-height:1.7;
+  }
+  .venue-detail{
+    font-size:13px;
+    color:var(--ink-soft);
+    margin-top:8px;
+    letter-spacing:.05em;
+  }
+  .map-wrap{
+    margin:30px 0 20px;
+    border:1px solid var(--line);
+    overflow:hidden;
+    aspect-ratio:4/3;
+    background:#eee;
+  }
+  .map-wrap iframe{
+    width:100%;
+    height:100%;
+    border:0;
+    display:block;
+  }
+  .map-buttons{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:8px;
+    margin-top:16px;
+  }
+  .map-btn{
+    display:block;
+    padding:12px 6px;
+    border:1px solid var(--line);
+    background:#fffdf8;
+    color:var(--ink);
+    text-decoration:none;
+    font-size:12px;
+    letter-spacing:.05em;
+    transition:all .2s;
+  }
+  .map-btn:hover,.map-btn:active{
+    background:var(--accent);
+    color:#fff;
+    border-color:var(--accent);
+  }
+  .transit{
+    margin-top:30px;
+    text-align:left;
+    border-top:1px solid var(--line);
+    padding-top:24px;
+  }
+  .transit h4{
+    font-family:'Italiana',serif;
+    font-size:11px;
+    letter-spacing:.4em;
+    color:var(--accent);
+    margin-bottom:14px;
+  }
+  .transit p{
+    font-size:13px;
+    color:var(--ink-soft);
+    line-height:1.9;
+    padding-left:14px;
+    position:relative;
+  }
+  .transit p::before{
+    content:"";
+    position:absolute;
+    left:0;top:11px;
+    width:6px;height:1px;
+    background:var(--accent);
+  }
+
+  /* ===== GALLERY ===== */
+  .gallery{
+    padding:70px 24px 50px;
+    background:var(--paper);
+    text-align:center;
+  }
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-top:36px;
+  }
+  .gallery-grid .photo{
+    position:relative;
+    overflow:hidden;
+    aspect-ratio:3/4;
+    background:#eee;
+    cursor:pointer;
+    transition:transform .3s ease;
+  }
+  .gallery-grid .photo:hover{transform:scale(.98)}
+  .gallery-grid .photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    filter:saturate(.95);
+    transition:filter .3s;
+  }
+  .gallery-grid .photo:hover img{filter:saturate(1.1)}
+  .gallery-grid .photo::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border:1px solid rgba(255,255,255,.3);
+    pointer-events:none;
+  }
+
+  /* ===== ACCOUNT ===== */
+  .account{
+    padding:60px 30px 80px;
+    background:linear-gradient(180deg, #f3ece1 0%, var(--paper) 100%);
+    text-align:center;
+  }
+  .account-msg{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    line-height:2;
+    margin-bottom:30px;
+  }
+  .acc-group{
+    border:1px solid var(--line);
+    background:#fffdf8;
+    margin-top:16px;
+    text-align:left;
+  }
+  .acc-head{
+    padding:14px 18px;
+    background:#f3ece1;
+    font-size:12px;
+    letter-spacing:.3em;
+    color:var(--accent);
+    font-family:'Italiana',serif;
+  }
+  .acc-row{
+    padding:14px 18px;
+    border-top:1px solid var(--line);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:13px;
+  }
+  .acc-row .info{color:var(--ink-soft)}
+  .acc-row .info strong{
+    color:var(--ink);
+    font-weight:700;
+    margin-right:8px;
+  }
+  .copy-btn{
+    padding:6px 12px;
+    background:var(--ink);
+    color:#fff;
+    border:none;
+    font-size:11px;
+    letter-spacing:.1em;
+    cursor:pointer;
+    font-family:'Nanum Myeongjo',serif;
+  }
+  .copy-btn:active{background:var(--accent)}
+
+  /* ===== FOOTER ===== */
+  .foot{
+    padding:50px 30px 60px;
+    text-align:center;
+    background:var(--ink);
+    color:#d6cdbe;
+  }
+  .foot .heart{
+    font-size:18px;
+    color:var(--accent-soft);
+    margin-bottom:14px;
+  }
+  .foot p{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:14px;
+    letter-spacing:.1em;
+    line-height:2;
+  }
+  .foot .closing{
+    margin-top:24px;
+    font-family:'Italiana',serif;
+    font-size:13px;
+    letter-spacing:.4em;
+    color:var(--accent-soft);
+  }
+
+  /* Animation */
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(20px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  .hero > *{
+    animation:fadeUp 1s ease backwards;
+  }
+  .hero .ornament{animation-delay:.1s}
+  .hero .date-eng{animation-delay:.3s}
+  .names{animation-delay:.5s}
+  .hero-divider{animation-delay:.7s}
+  .hero-date{animation-delay:.9s}
+  .hero-venue{animation-delay:1.1s}
+
+  /* Toast */
+  .toast{
+    position:fixed;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%) translateY(100px);
+    background:var(--ink);
+    color:#fff;
+    padding:12px 24px;
+    font-size:13px;
+    letter-spacing:.05em;
+    z-index:1000;
+    transition:transform .3s ease;
+    pointer-events:none;
+  }
+  .toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="ornament">Wedding Invitation</div>
+    <div class="date-eng">March 1st, 2027 · Monday</div>
+    <h1 class="names">
+      이 인 혁
+      <span class="amp">&amp;</span>
+      이 명 림
+    </h1>
+    <div class="hero-divider"></div>
+    <div class="hero-date">2027. 03. 01 &nbsp;|&nbsp; <strong>오전 11시</strong></div>
+    <div class="hero-venue">더 링크 호텔 서울</div>
+  </section>
+
+  <!-- GREETING -->
+  <section class="greeting">
+    <div class="section-label">Invitation</div>
+    <h2 class="section-title">초대합니다</h2>
+    <p>서로를 마주 본 순간부터<br/>오늘에 이르기까지<br/>같은 길을 걸어온 두 사람이<br/>이제 하나의 약속으로<br/>새로운 시작을 맞이하려 합니다.</p>
+    <p>귀한 걸음으로 축복해 주시면<br/>더없는 기쁨이 되겠습니다.</p>
+  </section>
+
+  <!-- FAMILY -->
+  <section class="family">
+    <div class="section-label">Family</div>
+    <h2 class="section-title">신랑 &amp; 신부</h2>
+    <div style="max-width:320px;margin:0 auto;">
+      <div class="family-row">
+        <div class="label"><span class="role">Groom</span>신랑</div>
+        <div class="dot"></div>
+        <div class="name">이 인 혁</div>
+      </div>
+      <div class="family-row">
+        <div class="label"><span class="role">Bride</span>신부</div>
+        <div class="dot"></div>
+        <div class="name">이 명 림</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHEN -->
+  <section class="when">
+    <div class="section-label">When</div>
+    <h2 class="section-title">예식일</h2>
+
+    <div class="calendar">
+      <div class="cal-month">MARCH · 2027</div>
+      <div class="cal-grid">
+        <div class="h">SUN</div><div class="h">MON</div><div class="h">TUE</div><div class="h">WED</div><div class="h">THU</div><div class="h">FRI</div><div class="h">SAT</div>
+        <!-- March 1, 2027 is a Monday -->
+        <div class="d empty">·</div>
+        <div class="d today">1</div>
+        <div class="d">2</div>
+        <div class="d">3</div>
+        <div class="d">4</div>
+        <div class="d">5</div>
+        <div class="d">6</div>
+        <div class="d sun">7</div>
+        <div class="d">8</div>
+        <div class="d">9</div>
+        <div class="d">10</div>
+        <div class="d">11</div>
+        <div class="d">12</div>
+        <div class="d">13</div>
+        <div class="d sun">14</div>
+        <div class="d">15</div>
+        <div class="d">16</div>
+        <div class="d">17</div>
+        <div class="d">18</div>
+        <div class="d">19</div>
+        <div class="d">20</div>
+        <div class="d sun">21</div>
+        <div class="d">22</div>
+        <div class="d">23</div>
+        <div class="d">24</div>
+        <div class="d">25</div>
+        <div class="d">26</div>
+        <div class="d">27</div>
+        <div class="d sun">28</div>
+        <div class="d">29</div>
+        <div class="d">30</div>
+        <div class="d">31</div>
+      </div>
+    </div>
+
+    <div class="when-time">
+      2027년 3월 1일 월요일
+      <strong>오전 11시</strong>
+    </div>
+
+    <div class="countdown" id="countdown">
+      결혼식까지 <span class="big" id="dday">D-...</span>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section class="location">
+    <div class="section-label">Location</div>
+    <h2 class="section-title">오시는 길</h2>
+
+    <div class="venue-name">더 링크 호텔 서울</div>
+    <div class="venue-addr">서울특별시 구로구 경인로 610</div>
+    <div class="venue-detail">The Link Seoul, a Tribute Portfolio Hotel</div>
+
+    <div class="map-wrap">
+      <iframe
+        src="https://maps.google.com/maps?q=37.508533,126.886797&hl=ko&z=17&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="더 링크 호텔 서울 지도">
+      </iframe>
+    </div>
+
+    <div class="map-buttons">
+      <a class="map-btn" href="https://map.naver.com/v5/search/더링크호텔서울" target="_blank" rel="noopener">네이버지도</a>
+      <a class="map-btn" href="https://map.kakao.com/link/search/더링크호텔서울" target="_blank" rel="noopener">카카오맵</a>
+      <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=더링크호텔서울" target="_blank" rel="noopener">구글맵</a>
+    </div>
+
+    <div class="transit">
+      <h4>· 지하철 ·</h4>
+      <p>1호선 구로역 3번 출구 도보 5분</p>
+      <p>1호선 · 2호선 신도림역 도보 8분</p>
+    </div>
+    <div class="transit">
+      <h4>· 자가용 ·</h4>
+      <p>호텔 지하 주차장 이용 (1시간 30분 무료)</p>
+      <p>약 800대 주차 가능</p>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery">
+    <div class="section-label">Gallery</div>
+    <h2 class="section-title">우리의 순간</h2>
+    <div class="gallery-grid">
+      <div class="photo"><img src="images/photo1.jpg" alt="우리의 사진 1" loading="lazy"/></div>
+      <div class="photo"><img src="images/photo2.jpg" alt="우리의 사진 2" loading="lazy"/></div>
+      <div class="photo"><img src="images/photo3.jpg" alt="우리의 사진 3" loading="lazy"/></div>
+      <div class="photo"><img src="images/photo4.jpg" alt="우리의 사진 4" loading="lazy"/></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <section class="foot">
+    <div class="heart">♥</div>
+    <p>The greatest happiness of life<br/>is the conviction that we are loved.</p>
+    <div class="closing">Thank You</div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast">복사되었습니다</div>
+
+<script>
+  // D-Day countdown
+  (function(){
+    const target = new Date('2027-03-01T11:00:00+09:00').getTime();
+    const el = document.getElementById('dday');
+    function update(){
+      const now = new Date().getTime();
+      const diff = target - now;
+      if(diff <= 0){ el.textContent = 'D-Day'; return; }
+      const days = Math.floor(diff / (1000*60*60*24));
+      el.textContent = 'D-' + days;
+    }
+    update();
+    setInterval(update, 1000*60*60);
+  })();
+
+  // Copy to clipboard helper (for future account info if needed)
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg || '복사되었습니다';
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'), 1800);
+  }
+</script>
+</body>
+</html>
